@@ -9,6 +9,9 @@ defmodule EmoteTest do
 
     test "should return the given text when not found",
       do: assert(lookup(":not_yet_existent_emoji:") == nil)
+
+    test "a name listed more than once maps to its first emoji",
+      do: assert(lookup(":kiss:") == "💋")
   end
 
   describe "convert_mapping_to_emoji" do

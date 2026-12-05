@@ -22,7 +22,9 @@ defmodule Emote do
     end
   end
   |> List.flatten()
-  # 
+  # some names are listed more than once: keep the first so the later (unreachable) clauses are not generated
+  |> Enum.uniq_by(fn {name, _emoji} -> name end)
+  #
   # define substitution functions for each
   # for {name, emoji} <- all do
   |> Enum.map(fn {name, emoji} ->
@@ -103,7 +105,7 @@ defmodule Emote do
 
   # NOTE: adjust the following guards based on shortest/longest emoticons / emoji names
 
-  defp do_convert_word(word, custom_fn \\ nil)
+  # defp do_convert_word(word, custom_fn)
 
   defp do_convert_word(word, custom_fn)
        when is_binary(word) and byte_size(word) > 1 and byte_size(word) < 9 do
